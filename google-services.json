@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1057755664348",
+    "project_id": "wzariati-ok",
+    "storage_bucket": "wzariati-ok.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1057755664348:android:ee93af3c910f51349d0919",
+        "android_client_info": {
+          "package_name": "com.wzariati.wzariati"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1057755664348-pqspo3ff1h68bp9v65msfrrf0gvlletg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.wzariati.wzariati",
+            "certificate_hash": "d3542daf1d6f23fbf50cd9c3d60915baf375c512"
+          }
+        },
+        {
+          "client_id": "1057755664348-snf94nf5qamtdkht7lnci7ti22bkk548.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCd6kMvxGPrV2rZUc6ugGBxmZU8SXDVz6U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1057755664348-snf94nf5qamtdkht7lnci7ti22bkk548.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
