@@ -4,7 +4,7 @@ on:
   push:
     paths-ignore: ['lib/contact/**', '**.md']
 env:
-  APP_NAME: وزاري
+  APP_NAME: وزارياتي
 jobs:
   apk:
     runs-on: ubuntu-latest
