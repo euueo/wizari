@@ -2,7 +2,9 @@ name: Build APK
 on:
   workflow_dispatch:
   push:
-    paths-ignore: ['lib/contact/**', '**.md']
+    tags: ['v*.*.*']
+permissions:
+  contents: write
 env:
   APP_NAME: وزارياتي
 jobs:
@@ -35,7 +37,7 @@ jobs:
         run: if [ -f assets/icon/icon.png ]; then dart run flutter_launcher_icons; fi
       - name: Build
         run: |
-          D="--dart-define=REPO=${{ github.repository }} --dart-define=BRANCH=${{ github.ref_name }}"
+          D="--dart-define=REPO=${{ github.repository }} --dart-define=BRANCH=${{ github.event.repository.default_branch }}"
           G=google-services.json
           if [ -f $G ]; then
             D="$D --dart-define=FB_API_KEY=$(jq -r '.client[0].api_key[0].current_key' $G)"
@@ -44,6 +46,16 @@ jobs:
             D="$D --dart-define=FB_PROJECT=$(jq -r '.project_info.project_id' $G)"
             D="$D --dart-define=FB_WEB_CLIENT=$(jq -r '[.client[0].oauth_client[]|select(.client_type==3).client_id][0]' $G)"
           fi
+          if [ "$GITHUB_REF_TYPE" = tag ]; then D="$D --build-name=${GITHUB_REF_NAME#v} --build-number=$GITHUB_RUN_NUMBER"; fi
           flutter build apk --release $D
       - uses: actions/upload-artifact@v4
         with: {name: wzariati-apk, path: build/app/outputs/flutter-apk/app-release.apk}
+      - name: Attach to release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F="wzariati-$GITHUB_REF_NAME.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "$F"
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "" || true
+          gh release upload "$GITHUB_REF_NAME" "$F" --clobber
